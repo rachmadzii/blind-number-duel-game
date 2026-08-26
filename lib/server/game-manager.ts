@@ -65,20 +65,6 @@ export class GameManager {
       this.joinRoom(socket, roomId.toUpperCase());
     });
 
-    socket.on("room:auto-match", ({ rangeMax }) => {
-      const waitingRoom = Array.from(this.rooms.values()).find(
-        (room) => room.gameStatus === "waiting" && room.rangeMax === rangeMax && !room.players.B
-      );
-
-      if (waitingRoom) {
-        this.joinRoom(socket, waitingRoom.roomId);
-        return;
-      }
-
-      const room = this.createRoom(rangeMax);
-      this.joinRoom(socket, room.roomId);
-    });
-
     socket.on("room:leave", ({ roomId }) => {
       this.leaveRoom(socket, roomId, false);
       socket.emit("room:left");

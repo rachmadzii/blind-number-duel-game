@@ -29,7 +29,6 @@ interface GameDashboardProps {
   roomState: ClientRoomState | null;
   status: string;
   timeLeft: string;
-  onAutoMatch: () => void;
   onCreateRoom: () => void;
   onGuessChange: (value: string) => void;
   onJoinRoom: () => void;
@@ -51,7 +50,6 @@ export function GameDashboard({
   roomState,
   status,
   timeLeft,
-  onAutoMatch,
   onCreateRoom,
   onGuessChange,
   onJoinRoom,
@@ -131,24 +129,14 @@ export function GameDashboard({
                   ))}
                 </div>
 
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <button
-                    type="button"
-                    disabled={!canStartMatchmaking}
-                    onClick={onAutoMatch}
-                    className="min-h-11 rounded-2xl bg-accent px-4 py-3 text-sm font-semibold text-ink transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-12"
-                  >
-                    Auto Match
-                  </button>
-                  <button
-                    type="button"
-                    disabled={!canStartMatchmaking}
-                    onClick={onCreateRoom}
-                    className="min-h-11 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold transition hover:bg-white/10 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-12"
-                  >
-                    Create Room
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  disabled={!canStartMatchmaking}
+                  onClick={onCreateRoom}
+                  className="min-h-11 w-full rounded-2xl bg-accent px-4 py-3 text-sm font-semibold text-ink transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-12"
+                >
+                  Create Room
+                </button>
 
                 <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
                   <input

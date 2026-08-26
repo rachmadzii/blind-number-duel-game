@@ -104,7 +104,6 @@ export interface ServerToClientEvents {
 export interface ClientToServerEvents {
   "room:create": (payload: CreateRoomPayload) => void;
   "room:join": (payload: JoinRoomPayload) => void;
-  "room:auto-match": (payload: CreateRoomPayload) => void;
   "room:leave": (payload: LeaveRoomPayload) => void;
   "game:guess": (payload: GuessPayload) => void;
   "game:restart": (payload: RestartPayload) => void;

@@ -148,7 +148,6 @@ export function GameShell() {
         roomState={roomState}
         status={status}
         timeLeft={timeLeft}
-        onAutoMatch={() => socket.emit("room:auto-match", { rangeMax })}
         onCreateRoom={() => socket.emit("room:create", { rangeMax })}
         onGuessChange={setGuess}
         onJoinRoom={() => socket.emit("room:join", { roomId: roomCodeInput.trim() })}
